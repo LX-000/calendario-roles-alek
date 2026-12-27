@@ -12,6 +12,10 @@ create index if not exists appointments_date_time_idx
 
 alter table public.appointments enable row level security;
 
+grant usage on schema public to anon, authenticated;
+grant select on table public.appointments to anon;
+grant select, insert, update, delete on table public.appointments to authenticated;
+
 drop policy if exists "Appointments are public" on public.appointments;
 create policy "Appointments are public"
   on public.appointments
