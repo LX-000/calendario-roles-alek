@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f1e8">
+  <title>Calendário 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="config.js"></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <button class="brand" id="todayButton" type="button" aria-label="Ir para janeiro de 2027">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Agenda 2027</span>
+      </button>
+      <div class="topbar-actions">
+        <button class="icon-button" id="adminButton" type="button" title="Modo administrador" aria-label="Modo administrador">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5A3.5 3.5 0 1 0 12 8a3.5 3.5 0 0 0 0 7.5Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.42 1.42-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.55V19.6h-2v-.09a1.7 1.7 0 0 0-1.03-1.55 1.7 1.7 0 0 0-1.88.34l-.06.06-1.42-1.42.06-.06A1.7 1.7 0 0 0 9.42 15a1.7 1.7 0 0 0-1.55-1.03H7.8v-2h.09A1.7 1.7 0 0 0 9.44 10.9a1.7 1.7 0 0 0-.34-1.88l-.06-.06 1.42-1.42.06.06a1.7 1.7 0 0 0 1.88.34A1.7 1.7 0 0 0 13.43 6.4v-.09h2v.09A1.7 1.7 0 0 0 16.46 7.94a1.7 1.7 0 0 0 1.88-.34l.06-.06 1.42 1.42-.06.06a1.7 1.7 0 0 0-.34 1.88A1.7 1.7 0 0 0 21 12.02h.09v2H21A1.7 1.7 0 0 0 19.4 15Z"/></svg>
+        </button>
+        <span class="admin-status" id="adminStatus">Visualização</span>
+      </div>
+    </header>
+
+    <section class="calendar-layout">
+      <aside class="sidebar">
+        <div class="year-control">
+          <button class="nav-button" id="prevMonth" type="button" aria-label="Mês anterior">‹</button>
+          <div>
+            <p class="eyebrow">Calendário</p>
+            <h1 id="yearTitle">2027</h1>
+          </div>
+          <button class="nav-button" id="nextMonth" type="button" aria-label="Próximo mês">›</button>
+        </div>
+
+        <nav class="month-list" id="monthList" aria-label="Meses"></nav>
+      </aside>
+
+      <section class="calendar-panel" aria-label="Calendário mensal">
+        <div class="calendar-heading">
+          <div>
+            <p class="eyebrow" id="monthEyebrow">JANEIRO</p>
+            <h2 id="monthTitle">Janeiro</h2>
+          </div>
+          <button class="add-button" id="addButton" type="button" hidden>
+            <span aria-hidden="true">+</span> Novo compromisso
+          </button>
+        </div>
+
+        <div class="weekdays" aria-hidden="true">
+          <span>DOM</span><span>SEG</span><span>TER</span><span>QUA</span>
+          <span>QUI</span><span>SEX</span><span>SÁB</span>
+        </div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="appointmentDialog">
+    <form id="appointmentForm">
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow" id="dialogEyebrow">COMPROMISSO</p>
+          <h3 id="dialogTitle">Adicionar compromisso</h3>
+        </div>
+        <button class="close-button" id="closeDialog" type="button" aria-label="Fechar">×</button>
+      </div>
+      <div class="form-fields">
+        <label>
+          Título
+          <input id="titleInput" name="title" maxlength="80" required>
+        </label>
+        <div class="field-row">
+          <label>
+            Data
+            <input id="dateInput" name="date" type="date" min="2027-01-01" max="2027-12-31" required>
+          </label>
+          <label>
+            Horário
+            <input id="timeInput" name="time" type="time" required>
+          </label>
+        </div>
+        <label>
+          Observação
+          <textarea id="notesInput" name="notes" maxlength="500" rows="4"></textarea>
+        </label>
+      </div>
+      <div class="dialog-actions">
+        <button class="delete-button" id="deleteButton" type="button" hidden>Excluir</button>
+        <button class="save-button" type="submit">Salvar compromisso</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="loginDialog">
+    <form id="loginForm">
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow">ADMINISTRADOR</p>
+          <h3>Acesso de edição</h3>
+        </div>
+        <button class="close-button" id="closeLogin" type="button" aria-label="Fechar">×</button>
+      </div>
+      <div class="form-fields">
+        <label>
+          E-mail
+          <input id="emailInput" type="email" autocomplete="email" required>
+        </label>
+        <label>
+          Senha
+          <input id="passwordInput" type="password" autocomplete="current-password" required>
+        </label>
+        <p class="login-error" id="loginError" role="alert"></p>
+      </div>
+      <div class="dialog-actions">
+        <button class="save-button" type="submit">Entrar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
